@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency convertor</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+        }
+        body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;   /* full height */
+  background: #f2f2f2;
+}
+
+    .box1 {
+    height: 100vh;
+    width: 100%;
+    background-color: burlywood;
+    display: flex;
+    margin: auto;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #cec7d6, #000000);
+}
+    input#in1 {
+    height: 13%;
+    background-color: transparent;
+    border: none;
+    padding-left: 10px;
+    color: white;
+    width: 48%;
+    border-radius: 18px;
+    box-shadow: 0px 0px 2px;
+}
+select {
+    height: 11%;
+    padding-left: 13px;
+    background-color: #c693fe00;
+    width: 8%;
+    margin-left: 23px;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0px 0px 2px #ffffff;
+    border: none;
+    border-radius: 14px;
+}
+button:hover{
+    border: 2px solid black;
+    background-color: transparent;
+    color: black;
+}
+.box2{
+    margin-left: 10px;
+}
+
+button {
+    border: 1px solid;
+    height: 74px;
+    background-color: transparent;
+    width: 121px;
+    color: white;
+    font-weight: 800;
+    border-radius: 16px;
+    position: relative;
+    top: 101px;
+    right: 45%;
+}
+option {
+    color: white;
+    background-color: black;
+}
+input#in2 {
+    height: 9%;
+    width: 7%;
+    margin-left: 30px;
+    background-color: transparent;
+    padding-left: 29px;
+    border: none;
+    border: 1px solid white;
+    color: white;
+    position: relative;
+    right: 111px;
+}
+
+#boxresult {
+    height: 28px;
+    display: flex;
+    width: 148px;
+    padding-block: 17px;
+    padding-inline: 15px;
+    position: relative;
+    background-color: transparent;
+    bottom: 115px;
+    left: 34%;
+    border: 1px solid white;
+    color: white;
+}
+
+
+@media(min-width:320px) and (max-width:460px){
+ 
+.box1 {
+    height: 100vh;
+    width: 100%;
+    background-color: burlywood;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column-reverse;
+    padding-bottom: 32px;
+    background: linear-gradient(135deg, #cec7d6, #000000);
+
+}
+#boxresult {
+    height: 28px;
+    display: flex;
+    width: 124px;
+    padding-block: 17px;
+    padding-inline: 15px;
+    position: relative;
+    background-color: transparent;
+    bottom: 500px;
+    left: 1%;
+    border: 1px solid white;
+    color: white;
+}
+
+button {
+    border: 1px solid;
+    height: 74px;
+    background-color: transparent;
+    width: 121px;
+    color: white;
+    font-weight: 800;
+    border-radius: 16px;
+    position: relative;
+    top: 201px;
+    right: 0%;
+}
+input#in1 {
+    height: 9%;
+    background-color: transparent;
+    border: none;
+    position: relative;
+    padding-left: 10px;
+    width: 88%;
+    color: white;
+    border-radius: 18px;
+    box-shadow: 1px 0px 3px;
+    bottom: 256px;
+}
+select {
+    height: 11%;
+    padding-left: 13px;
+    background-color: #c693fe00;
+    width: 51%;
+    margin-left: 23px;
+    font-size: 11px;
+    position: relative;
+    font-weight: 700;
+    margin-bottom: 17px;
+    color: white;
+    box-shadow: 1px 0px 4px #ffffff;
+    border: none;
+    border-radius: 14px;
+    bottom: 0px;
+    top: 254px;
+}
+}
+    </style>
+</head>
+<body>
+   
+<div class="box1">
+   
+   
+    <div id="boxresult"></div>
+    
+<input id="in1" type="number" value="" onkeyup="typess()">
+<select id="val">
+      <option value="USD">US Dollar</option>
+      <option value="INR">Indian Rupee</option>
+      <option value="SAR">Saudi Riyal</option>
+      <option value="QAR">Qatari Riyal</option>
+      <option value="KWD">Kuwaiti Dinar</option>
+      <option value="EUR">Euro</option>
+      <option value="GBP">British Pound</option>
+</select>
+    <select id="to">
+      <option value="INR">Indian Rupee</option>
+      <option value="USD">US Dollar</option>
+      <option value="SAR">Saudi Riyal</option>
+      <option value="QAR">Qatari Riyal</option>
+      <option value="KWD">Kuwaiti Dinar</option>
+      <option value="EUR">Euro</option>
+      <option value="GBP">British Pound</option>
+    </select>
+    <button onclick="convert()">Convert</button>
+<!-- <input type="text" name="" id="in2" onchange="types()"> -->
+
+</div>
+
+    <script>
+
+ const rates = {
+      USD: 1,
+      INR: 83,
+      SAR: 3.75,
+      QAR: 3.64,
+      KWD: 0.31,
+      EUR: 0.93,
+      GBP: 0.79
+    };
+
+
+
+function convert()
+{
+          let amount = document.getElementById("in1").value;
+      let from = document.getElementById("val").value;
+      let to = document.getElementById("to").value;
+
+
+      // Pehle USD me convert karenge
+      let inUSD = amount / rates[from];
+      let finalAmount = inUSD * rates[to];
+
+
+      document.getElementById("boxresult").innerText =
+        `${amount} ${from} = ${finalAmount.toFixed(2)} ${to}`;
+        
+    }
+
+    </script>
+    
+</body>
+</html>
